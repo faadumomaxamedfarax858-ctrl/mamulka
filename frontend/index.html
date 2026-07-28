@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nawaal Digital Media | Your Trusted Digital Media Platform</title>
+    <meta name="description" content="Nawaal Digital Media is a professional news and media platform serving Garowe, Puntland, and Somalia." />
+    <meta name="keywords" content="Garowe, Puntland, Somalia, news, media, digital media" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/responsive.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container d-flex justify-content-between align-items-center text-white small">
+        <span><i class="fa-solid fa-location-dot"></i> Garowe, Puntland, Somalia</span>
+        <span><i class="fa-solid fa-clock"></i> Live updates</span>
+      </div>
+    </div>
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand text-white" href="index.html">Nawaal Digital Media</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="category.html">Latest News</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="videos.html">Videos</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="podcasts.html">Podcasts</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex gap-2 align-items-center">
+            <input id="searchInput" class="form-control" placeholder="Search" />
+            <button class="btn btn-accent" id="darkToggle"><i class="fa-solid fa-moon"></i></button>
+            <a href="login.html" class="btn btn-outline-light">Login</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="breaking-bar">
+      <div class="container"><i class="fa-solid fa-bolt"></i> Breaking: Garowe launches new digital media and civic communication programs.</div>
+    </div>
+    <main class="container py-4">
+      <div class="hero-card p-4 mb-4">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <span class="badge bg-primary">Featured</span>
+            <h1 class="mt-3">Garowe soo bandhigtay mashruucyo cusub oo lagu xoojiyo warbaahinta</h1>
+            <p class="text-muted">Wararka ugu dambeeyay ee Garowe, Puntland iyo Soomaaliya waxaa la soo bandhigay si waafaqsan mustaqbalka warbaahinta dijitaalka ah.</p>
+            <a href="article.html?id=1" class="btn btn-primary">Read More</a>
+          </div>
+          <div class="col-lg-5">
+            <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e" class="img-fluid rounded" alt="Featured article" />
+          </div>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <h2 class="section-title">Latest News</h2>
+          <div id="latestNews" class="row g-4"></div>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="section-title">Popular News</h2>
+          <div id="popularNews" class="d-grid gap-3"></div>
+          <div class="article-card p-3 mt-4">
+            <h5>Categories</h5>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <span class="badge bg-light text-dark">Politics</span>
+              <span class="badge bg-light text-dark">Business</span>
+              <span class="badge bg-light text-dark">Technology</span>
+              <span class="badge bg-light text-dark">Education</span>
+              <span class="badge bg-light text-dark">Health</span>
+              <span class="badge bg-light text-dark">Sports</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4 mt-2">
+        <div class="col-lg-8">
+          <h2 class="section-title">Videos</h2>
+          <div id="videosSection" class="row g-3"></div>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="section-title">Podcasts</h2>
+          <div id="podcastsSection" class="d-grid gap-3"></div>
+        </div>
+      </div>
+      <div class="article-card p-4 mt-4">
+        <h2 class="section-title">Subscribe to Newsletter</h2>
+        <form id="newsletterForm" class="row g-3">
+          <div class="col-md-4"><input class="form-control" id="newsletterName" placeholder="Your Name" /></div>
+          <div class="col-md-6"><input class="form-control" id="newsletterEmail" type="email" placeholder="Your Email" required /></div>
+          <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Subscribe</button></div>
+        </form>
+      </div>
+    </main>
+    <footer>
+      <div class="container text-center">
+        <h5>Nawaal Digital Media</h5>
+        <p>Garowe, Puntland, Somalia • info@nawaalmedia.so</p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+      async function loadHomepageData() {
+        const articleRes = await fetch('../backend/api/articles.php');
+        const articleData = await resJson(articleRes);
+        const latest = document.getElementById('latestNews');
+        const popular = document.getElementById('popularNews');
+        if (latest) {
+          latest.innerHTML = articleData.data.slice(0, 6).map(article => `
+            <div class="col-md-6">
+              <div class="article-card p-3">
+                <img src="${article.featured_image || 'https://images.unsplash.com/photo-1516321497487-e288fb19713f'}" class="img-fluid rounded mb-3" alt="${article.title}" />
+                <div class="small text-muted">${article.category_name || 'News'} • ${article.author_name || 'Nawaal'}</div>
+                <h5>${article.title}</h5>
+                <p>${article.summary || ''}</p>
+                <a href="article.html?id=${article.id}" class="btn btn-outline-primary btn-sm">Read More</a>
+              </div>
+            </div>
+          `).join('');
+        }
+        if (popular) {
+          popular.innerHTML = articleData.data.slice(0, 4).map(article => `
+            <div class="article-card p-3">
+              <h6>${article.title}</h6>
+              <div class="small text-muted">${article.views || 0} views</div>
+            </div>
+          `).join('');
+        }
+        const videoRes = await fetch('../backend/api/videos.php');
+        const videoData = await resJson(videoRes);
+        const videos = document.getElementById('videosSection');
+        if (videos) {
+          videos.innerHTML = videoData.data.slice(0, 3).map(video => `
+            <div class="col-md-4">
+              <div class="video-card p-3">
+                <img src="${video.thumbnail || 'https://images.unsplash.com/photo-1516280440614-37939bbacd81'}" class="img-fluid rounded mb-3" />
+                <h6>${video.title}</h6>
+                <div class="small text-muted">${video.category || 'Video'}</div>
+              </div>
+            </div>
+          `).join('');
+        }
+        const podcastRes = await fetch('../backend/api/podcasts.php');
+        const podcastData = await resJson(podcastRes);
+        const podcasts = document.getElementById('podcastsSection');
+        if (podcasts) {
+          podcasts.innerHTML = podcastData.data.slice(0, 3).map(podcast => `
+            <div class="podcast-card p-3">
+              <h6>${podcast.title}</h6>
+              <audio controls class="w-100 mt-2"><source src="${podcast.audio_url}" type="audio/mpeg" /></audio>
+            </div>
+          `).join('');
+        }
+      }
+      async function resJson(res) { return await res.json(); }
+      document.addEventListener('DOMContentLoaded', loadHomepageData);
+    </script>
+  </body>
+</html>

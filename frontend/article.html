@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Article | Nawaal Digital Media</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/responsive.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container"><a class="navbar-brand text-white" href="index.html">Nawaal Digital Media</a></div>
+    </nav>
+    <main class="container py-5">
+      <div class="hero-card p-4 mb-4">
+        <h1 id="articleTitle">Loading article...</h1>
+        <div id="articleMeta" class="text-muted small mb-3"></div>
+        <div id="articleContent"></div>
+      </div>
+      <div class="article-card p-4">
+        <h4>Comments</h4>
+        <form id="commentForm" data-article-id="1" class="mb-3">
+          <div class="mb-2"><input name="name" class="form-control" placeholder="Your Name" /></div>
+          <div class="mb-2"><input name="email" class="form-control" placeholder="Your Email" /></div>
+          <textarea name="comment" class="form-control" rows="3" placeholder="Write your comment"></textarea>
+          <button class="btn btn-primary mt-2" type="submit">Post Comment</button>
+        </form>
+        <div id="commentsList"></div>
+      </div>
+    </main>
+    <script src="../assets/js/main.js"></script>
+    <script>
+      async function loadComments(articleId) {
+        const res = await fetch(`../backend/api/comments.php?article_id=${articleId}`);
+        const data = await res.json();
+        const container = document.getElementById('commentsList');
+        container.innerHTML = (data.data || []).map(item => `<div class="border rounded p-3 mb-2"><strong>${item.name || 'Guest'}</strong><div>${item.comment}</div></div>`).join('');
+      }
+      document.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id') || 1;
+        const res = await fetch(`../backend/api/articles.php?id=${id}`);
+        const data = await res.json();
+        const article = data.data;
+        document.getElementById('articleTitle').innerText = article.title;
+        document.getElementById('articleMeta').innerText = `${article.category_name || 'News'} • ${article.author_name || 'Nawaal'} • ${article.published_at || ''}`;
+        document.getElementById('articleContent').innerHTML = article.content || article.summary;
+        document.getElementById('commentForm').dataset.articleId = id;
+        loadComments(id);
+      });
+    </script>
+  </body>
+</html>

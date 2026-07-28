@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Videos | Nawaal Digital Media</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/responsive.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top"><div class="container"><a class="navbar-brand text-white" href="index.html">Nawaal Digital Media</a></div></nav>
+    <main class="container py-5">
+      <h1 class="section-title">Videos</h1>
+      <div id="videosList" class="row g-4"></div>
+    </main>
+    <script>
+      async function loadVideos(){
+        const res = await fetch('../backend/api/videos.php');
+        const data = await res.json();
+        document.getElementById('videosList').innerHTML = data.data.map(video => `
+          <div class="col-md-6"><div class="video-card p-3"><h5>${video.title}</h5><p>${video.description || ''}</p><a href="${video.url}" target="_blank" class="btn btn-primary">Watch</a></div></div>
+        `).join('');
+      }
+      document.addEventListener('DOMContentLoaded', loadVideos);
+    </script>
+  </body>
+</html>

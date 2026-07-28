@@ -1,0 +1,1 @@
+.container{max-width:1200px}.mobile-menu{display:none}@media (max-width: 991px){.mobile-menu{display:block}.navbar-collapse{background:#0f172a;padding:1rem;border-radius:16px}.hero-card .row{flex-direction:column}}@media (max-width: 767px){.section-title{font-size:1.1rem}.article-card{margin-bottom:1rem}.sidebar{min-height:auto}}
